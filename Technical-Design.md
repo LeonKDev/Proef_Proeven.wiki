@@ -1,267 +1,249 @@
-# Ball Movement System Documentation
+## Ball System
 
-## Overview
+The ball system is a modular implementation that handles ball movement, collision, and boost effects. It consists of several interconnected components:
 
-The Ball Movement System is a collection of scripts that handle the physics, movement, and interaction of the ball in the game. The system includes both a legacy monolithic approach (`BallMovement`) and a more modular component-based design with specialized handlers for different aspects of ball behavior.
+### BallController
+`BallController` is the main controller class that manages other ball-related components.
 
-## Scripts
+#### Properties & Settings
+- **Movement Settings**
+  - `baseSpeed`: Base movement speed (default: 5f)
+  
+- **Boost Settings**
+  - `boostMultiplier`: Multiplier applied during boost (default: 3f)
+  - `boostDuration`: Duration of boost effect in seconds (default: 0.5f)
+  
+- **Bat Interaction**
+  - `batObject`: Reference to the bat GameObject
+  - `playerObject`: Reference to the player GameObject
+  - `normalBounceMultiplier`: Multiplier for standard distance hits (default: 2f)
+  - `closeRangeBounceMultiplier`: Multiplier for close-range hits (default: 3.5f)
+  
+- **Curving Behavior**
+  - `curveStrength`: Strength of the curving effect (default: 0.02f)
+  - `curveResponse`: Speed of the curve adjustment (default: 2f)
 
-### 1. BallMovement (Legacy Implementation)
+#### Methods
+- `Awake()`: Adds and initializes all required components
+- `Start()`: Initializes handlers
+- `Update()`: Checks for bat hit input ('E' key)
+- `GetLastCollidedObject()`: Returns the last GameObject the ball collided with
 
-The original implementation that handles all ball behavior in a single class.
+### BallMovementHandler
+`BallMovementHandler` handles movement, velocity, and direction of the ball.
 
-#### Features
-- Controls basic movement with configurable base speed
-- Handles boost mechanics with duration and multipliers
-- Manages collisions and reflection
-- Implements bat interaction with varying bounce multipliers based on distance
-- Applies curving effects toward the player/bat
-- Keeps the ball movement restricted to the horizontal plane
+#### Properties
+- `Direction`: Current direction vector (read-only)
+- `CurrentSpeed`: Current speed value (get/set)
 
-#### Inspector Properties
-- **Base Speed**: Normal movement speed of the ball
-- **Boost Multiplier**: Multiplier applied to speed when hit
-- **Boost Duration**: How long the speed boost lasts
-- **Bat Object**: Reference to the player's bat
-- **Normal/Close Range Bounce Multipliers**: Control the strength of hits at different distances
-- **Curve Strength/Response**: Control how much the ball curves toward the player
+#### Methods
+- `Initialize(BallController controller)`: Sets up the movement handler with controller reference
+- `SetDirection(Vector3 newDirection)`: Sets a new movement direction
+- `ApplyVelocity()`: Applies current speed and direction to the rigidbody
+- `ApplyCurving()`: Makes the ball curve toward the target (player or bat)
 
-#### Usage
+### BallCollisionHandler
+`BallCollisionHandler` manages collision responses and tracking.
+
+#### Methods
+- `Initialize(BallController controller, BallMovementHandler movementHandler)`: Sets up references
+- `OnCollisionEnter(Collision collision)`: Handles physics collisions and reflects the ball
+- `OnTriggerEnter(Collider other)`: Registers trigger interactions
+- `GetLastCollidedObject()`: Returns the most recent object the ball collided with
+
+### BallBoostHandler
+`BallBoostHandler` handles temporary speed increases.
+
+#### Methods
+- `Initialize(BallController controller, BallMovementHandler movementHandler)`: Sets up references
+- `ApplyBatBoost(Vector3 direction, float bounceMultiplier)`: Boosts the ball in the specified direction
+- `HandleBoostDecay()`: Gradually reduces boost effect over time
+
+### BallOwnerHandler
+`BallOwnerHandler` tracks ball ownership.
+
+#### Properties
+- `ballOwner`: Current owner enum (None, Player, Boss)
+
+#### Methods
+- `GetCurrentBallOwner()`: Returns the current ball owner
+
+### Usage Example
 ```csharp
-// Add to a GameObject with a Rigidbody
-gameObject.AddComponent<BallMovement>();
+// Add a BallController component to a GameObject
+BallController ballController = gameObject.AddComponent<BallController>();
+
+// Assign references in the Inspector
+// - batObject 
+// - playerObject
+
+// The controller will automatically create and initialize other components
 ```
 
-### 2. BallController
+---
 
-The main controller script in the modular approach that coordinates all ball behavior.
+## ChatGPT Integration
 
-#### Features
-- Manages all ball handler components
-- Centralizes configuration settings
-- Handles player input for bat hits
-- Provides properties for accessing settings from handlers
+`ChatGPTIntegration` provides an interface to OpenAI's ChatGPT API directly from Unity.
 
-#### Inspector Properties
-Similar to BallMovement, with additional reference to the player object
+### Features
+- Send prompts to ChatGPT and receive responses
+- Maintain conversation history
+- Configurable API parameters
+- Event-based response handling
 
-#### Usage
+### Configuration
+- **API Configuration**
+  - `apiKeyStorage`: ScriptableObject containing the OpenAI API key
+  - `model`: ChatGPT model to use (default: "gpt-4o-mini")
+  - `endpoint`: API endpoint URL
+  - `temperature`: Response randomness (0.0-1.0)
+  - `maxTokens`: Maximum response length
+
+- **Input Settings**
+  - `triggerKey`: Key that triggers sending the prompt (default: K)
+  - `promptToSend`: Default prompt text to send
+
+- **System Message**
+  - `systemMessage`: Optional system message to establish assistant behavior
+
+### Events
+- `OnResponseReceived`: Event fired when a response is received from the API
+
+### Methods
+- `SendPromptToChatGPT(string prompt)`: Coroutine that sends a prompt to the API
+- `GetLastResponse()`: Returns the most recent response
+- `IsProcessing()`: Returns whether a request is currently being processed
+- `ClearConversation()`: Clears the conversation history
+
+### Setting Up
+1. Create an `APIKeyStorage` ScriptableObject:
+   ```csharp
+   // Create via Assets > Create > Config > API Key Storage
+   // Then enter your OpenAI API key in the inspector
+   ```
+
+2. Add the `ChatGPTIntegration` component to a GameObject
+3. Assign the API key storage asset in the inspector
+4. Configure desired settings
+
+### Important Note
+- The API key storage asset is excluded from Git via the .gitignore file to protect sensitive information
+
+### Usage Example
 ```csharp
-// Add to a GameObject, other required components will be added automatically
-BallController controller = gameObject.AddComponent<BallController>();
-```
+// Reference to the ChatGPTIntegration component
+[SerializeField] private ChatGPTIntegration chatGPT;
 
-### 3. BallMovementHandler
-
-Handles the directional movement and velocity of the ball.
-
-#### Features
-- Maintains and applies movement direction and speed
-- Keeps movement restricted to the horizontal plane
-- Handles physics-based velocity changes
-- Implements curving effects toward player/bat
-
-#### Methods
-- `Initialize(BallController)`: Sets up the handler
-- `SetDirection(Vector3)`: Changes the ball's direction vector
-- `ApplyVelocity()`: Updates rigidbody velocity
-
-### 4. BallBoostHandler
-
-Manages temporary speed boosts when the ball is hit.
-
-#### Features
-- Applies speed multiplier on bat hit
-- Handles gradual speed decay back to base speed
-- Works with the movement handler to apply boosted velocity
-
-#### Methods
-- `Initialize(BallController, BallMovementHandler)`: Sets up the handler
-- `ApplyBatBoost(Vector3, float)`: Increases speed and sets direction
-- `HandleBoostDecay()`: Gradually reduces speed over time
-
-### 5. BallCollisionHandler
-
-Processes collisions and triggers with other objects.
-
-#### Features
-- Detects and responds to physics collisions
-- Reflects the ball's direction based on collision normals
-- Tracks the most recent object the ball collided with
-
-#### Methods
-- `Initialize(BallController, BallMovementHandler)`: Sets up the handler
-- `GetLastCollidedObject()`: Returns the most recent collision object
-
-### 6. BallOwnerHandler
-
-Tracks which entity currently "owns" the ball.
-
-#### Features
-- Uses the BallOwner enum to track ownership state
-- Provides methods to get the current owner
-
-#### Enum Values
-- `None`: Ball is not owned by any entity
-- `Player`: Ball is owned by the player
-- `Boss`: Ball is owned by the boss entity
-
-## Integration with Other Systems
-
-- Works with `BatRotation` for calculating hit direction
-- Can be integrated with `HitStopEffect` for juicy hit feedback
-- Can be integrated with `ScreenShake` for impact effects
-
-## Best Practices
-
-1. Use `BallController` for new implementations (preferred over legacy `BallMovement`)
-2. Access settings through the controller rather than modifying handler values directly
-3. Use the event system to listen for changes in ball state
-4. Leverage the `GetLastCollidedObject()` method for detecting important collisions
-
-# ChatGPT Integration Documentation
-
-## Overview
-
-The `ChatGPTIntegration` component provides a bridge between your Unity application and OpenAI's ChatGPT API. It allows you to send prompts to the ChatGPT model and receive generated responses, enabling AI-driven interactions, dialogue, narrative elements, or game logic.
-
-## Key Features
-
-- Send prompts to ChatGPT and receive responses asynchronously
-- Configure API parameters like model type, temperature, and token limits
-- Maintain conversation history for context-aware responses
-- Trigger requests via keyboard shortcuts or programmatically
-- Handle API errors gracefully
-- Event-based notification system
-
-## Setup Instructions
-
-### Prerequisites
-1. An OpenAI account with API access
-2. An API key from the OpenAI platform
-
-### Configuration Steps
-1. Create an `APIKeyStorage` scriptable object asset (Right-click → Create → Config → API Key Storage)
-2. Enter your OpenAI API key in the created asset
-3. Add the `ChatGPTIntegration` component to a GameObject in your scene
-4. Assign the `APIKeyStorage` object to the component in the Inspector
-5. Configure desired model parameters and system prompt
-6. Implement response handling using the event system
-
-## Inspector Settings
-
-### API Configuration
-- **API Key Storage**: Reference to a scriptable object containing your OpenAI API key
-- **Model**: The ChatGPT model to use (default: "gpt-4o-mini")
-- **Endpoint**: API endpoint URL (default: "https://api.openai.com/v1/chat/completions")
-- **Temperature**: Controls randomness of responses (0.0-1.0)
-- **Max Tokens**: Maximum number of tokens in the response
-
-### Input Settings
-- **Trigger Key**: Keyboard key that triggers sending the prompt
-- **Prompt to Send**: The text prompt to send to ChatGPT
-
-### System Message
-- Optional message that sets the context for the conversation with the AI
-
-## Usage Examples
-
-### Subscribing to Responses
-
-```csharp
-using UnityEngine;
-
-public class AIDialogueManager : MonoBehaviour
+// Subscribe to the response event
+void OnEnable()
 {
-    [SerializeField] private ChatGPTIntegration chatGPT;
-    
-    private void Start()
-    {
-        // Subscribe to ChatGPT responses
-        if (chatGPT != null)
-        {
-            chatGPT.OnResponseReceived += HandleAIResponse;
-        }
-    }
-    
-    private void HandleAIResponse(string response)
-    {
-        // Process the AI response (e.g., display in UI, trigger game events)
-        Debug.Log("AI says: " + response);
-    }
-    
-    private void OnDestroy()
-    {
-        // Always unsubscribe to prevent memory leaks
-        if (chatGPT != null)
-        {
-            chatGPT.OnResponseReceived -= HandleAIResponse;
-        }
-    }
+    chatGPT.OnResponseReceived += HandleResponse;
 }
-```
 
-### Sending a Custom Prompt
-
-```csharp
-public void AskAIAboutPlayer(string playerName, int playerLevel)
+void OnDisable() 
 {
-    string customPrompt = $"The player {playerName} is at level {playerLevel}. " +
-                         "Generate a personalized game tip that would be helpful at this stage.";
-    
+    chatGPT.OnResponseReceived -= HandleResponse;
+}
+
+// Send a prompt programmatically
+void SendCustomPrompt(string customPrompt)
+{
     StartCoroutine(chatGPT.SendPromptToChatGPT(customPrompt));
 }
-```
 
-### Checking Processing Status
-
-```csharp
-public void TryToSendPrompt(string prompt)
+// Handle the response
+void HandleResponse(string response)
 {
-    if (!chatGPT.IsProcessing())
-    {
-        StartCoroutine(chatGPT.SendPromptToChatGPT(prompt));
-    }
-    else
-    {
-        Debug.Log("AI is still thinking, please wait...");
-    }
+    Debug.Log("ChatGPT says: " + response);
 }
 ```
 
-## Best Practices
+---
 
-1. **API Key Security**: Never commit API keys to version control. Use the APIKeyStorage asset with appropriate .gitignore rules
-2. **Rate Limiting**: Be mindful of API usage limits and costs
-3. **Error Handling**: Always check for null references and handle API errors gracefully
-4. **Context Management**: Clear conversation history when starting new topics to maintain relevance
-5. **Performance**: Consider using responses asynchronously to avoid blocking the main thread
-6. **UI Feedback**: Show loading indicators when `IsProcessing()` returns true
+## HitStop Effect
 
-## Advanced Usage
+`HitStopEffect` provides a time-freeze effect that emphasizes impactful moments in gameplay.
 
-### Conversation Memory
+### Features
+- Temporarily freezes game time to create impact
+- Configurable duration
+- Works with Unity's Time.timeScale
 
-The component maintains conversation history for context-aware responses. To reset this:
+### Methods
+- `Pause()`: Sets Time.timeScale to 0, pausing the game
+- `Resume()`: Sets Time.timeScale back to 1, resuming normal time flow
+- `HitStopCoroutine(float timeToPause)`: Coroutine that pauses time for the specified duration
 
+### Setup
+1. Attach the `HitStopEffect` script to the Main Camera
+2. Reference the component where you want to trigger the effect
+
+### Usage Example
 ```csharp
-chatGPT.ClearConversation();
+// Reference to the HitStopEffect component
+[SerializeField] private HitStopEffect hitStopEffect;
+
+// Trigger a hit stop effect (e.g., on powerful collision)
+void OnPowerfulCollision()
+{
+    // Pause for 0.1 seconds
+    StartCoroutine(hitStopEffect.HitStopCoroutine(0.1f));
+}
 ```
 
-### System Message Configuration
+### Important Notes
+- Uses `WaitForSecondsRealtime` to ensure the timer works even when time is paused
+- Should be used sparingly for significant moments (collisions, hits, etc.)
+- Different collision types should use different pause durations for varied effects
 
-The system message helps set the AI's behavior. Example configurations:
+---
 
-- For a game narrator: "You are an epic fantasy narrator. Describe game events in a dramatic, vivid style."
-- For a quest giver: "You are a medieval tavern keeper who gives cryptic quests. Be mysterious but helpful."
-- For an enemy AI: "You are a villainous AI. Taunt the player with threats about their impending defeat."
+## ScreenShake Effect
 
-## Troubleshooting
+`ScreenShake` provides camera shake effects to enhance impact moments.
 
-- **Empty Responses**: Check your API key is valid and your prompt is clear
-- **API Errors**: Monitor the console for specific error messages from the OpenAI API
-- **Performance Issues**: Reduce max_tokens or temperature for faster responses
+### Features
+- Camera shake with configurable intensity and duration
+- Uses an Animation Curve for fine-tuned control over shake intensity over time
+- Can be triggered from any script
 
-## Security Considerations
+### Properties
+- `start`: Boolean flag to trigger the shake effect
+- `curve`: Animation curve defining shake intensity over time
+- `duration`: Duration of the shake effect in seconds
 
-- Store API keys securely and exclude them from version control
+### Methods
+- `StartScreenShake(float shakeAmount)`: Configures and triggers the screen shake
+- `Shaking()`: Coroutine that handles the actual screen shake animation
+
+### Setup
+1. Attach the `ScreenShake` script to the Main Camera
+2. Create an Animation Curve in the Inspector with at least 2 keyframes
+3. Reference the component where you want to trigger the effect
+
+### Usage Example
+```csharp
+// Reference to the ScreenShake component
+[SerializeField] private ScreenShake screenShake;
+
+// Trigger screen shake with different intensities based on impact
+void OnCollision(Collision collision)
+{
+    float impactForce = collision.impulse.magnitude;
+    
+    // Convert impact force to appropriate shake amount
+    float shakeAmount = impactForce * 0.01f;
+    
+    // Clamp to reasonable values
+    shakeAmount = Mathf.Clamp(shakeAmount, 0.1f, 1.0f);
+    
+    // Trigger the screen shake
+    screenShake.StartScreenShake(shakeAmount);
+}
+```
+
+### Implementation Notes
+- The effect uses `Random.insideUnitSphere` to create the shake motion
+- The original camera position is stored and restored when the effect completes
+- The second keyframe in the animation curve is modified by code to set the shake intensity
