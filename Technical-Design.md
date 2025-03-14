@@ -1,8 +1,4 @@
-I'll analyze all the scripts and create a detailed markdown documentation of their functionality. Let me first search for and gather information about all the scripts.I'll create a comprehensive markdown documentation of all the scripts. Let me analyze each main system and its components.
-
-# Unity Game Technical Documentation
-
-## 1. Core Management Systems
+1. Core Management Systems
 
 ### GameManager
 - **Purpose**: Central game state and scene management
