@@ -106,3 +106,145 @@ Implemented in `BallCollisionHandler`
 - Impact feedback
 - Speed-based effects
 - Perfect hit indicators
+
+# AI Integration System Design
+
+## Overview
+The AI Integration system provides dynamic dialogue generation for the boss character using OpenAI's GPT model, creating an engaging and unpredictable boss encounter experience.
+
+## Core Components
+
+### ChatGPTIntegration
+The primary interface for OpenAI API communication.
+
+#### Configuration
+- Model: GPT-4-mini
+- Temperature: 0.7
+- Max Tokens: 300
+- Endpoint: OpenAI Chat Completions API
+- Manual Trigger: K key (configurable)
+
+#### Features
+- Asynchronous API communication
+- Conversation history management
+- Error handling and fallback system
+- Event-based response system
+
+### Boss Dialogue System
+
+#### Components
+1. **BossDialogueManager**
+   - Message queue management
+   - State machine for dialogue flow
+   - Typewriter effect
+   - Sound effect integration
+   - ChatGPT integration handling
+
+2. **BossDialogueUI**
+   - Dynamic text box sizing
+   - Auto-wrapping text
+   - Visual feedback configuration
+   - Background panel management
+
+#### States
+1. Waiting
+   - Cooldown period between messages
+   - Message queue preparation
+2. Typing
+   - Character-by-character reveal
+   - Sound effects per character
+   - Variable delays for punctuation
+3. Displaying
+   - Message display duration control
+   - Dynamic box sizing
+   - Visual feedback
+
+## Integration Points
+
+### Boss State Machine Integration
+- Dialogue triggers on state changes
+- Contextual messages based on boss behavior
+- Integration with boss animations
+
+### Audio Integration
+- Dialogue start sound effects
+- Typing sounds with pitch variation
+- Volume control system
+
+## Prompt System
+
+### Base Prompt
+Default prompt configuration:
+- Role: Malevolent AI
+- Personality: Cold, calculating, contemptuous
+- Style: Technical terminology with menacing imagery
+- Length: Maximum 6 words
+- Focus: Threats and psychological manipulation
+
+### Fallback System
+Built-in fallback messages when API is unavailable:
+- Pre-written threatening messages
+- Varied tone and intensity
+- Seamless fallback transition
+
+## Technical Features
+
+### Performance Optimizations
+- Asynchronous API calls
+- Message queuing system
+- Efficient state management
+- Dynamic UI updates
+
+### Error Handling
+- API connection failure recovery
+- Timeout management
+- Fallback message system
+- Debug logging system
+
+### Message Processing
+- Queue-based message management
+- Dynamic timing system
+- Message cooldown control
+- Display duration management
+
+## Visual Presentation
+
+### UI Components
+- Dynamic dialogue box
+- Auto-sizing background
+- Configurable padding
+- Maximum width constraints
+
+### Text Effects
+- Typewriter animation
+- Punctuation delays
+- Sound synchronization
+- Color theming support
+
+## Configuration Options
+
+### Dialogue Settings
+- Display duration: 10 seconds
+- Cooldown period: 10 seconds
+- Initial message toggle
+- Typewriter effect toggle
+
+### Audio Settings
+- Sound volume: 0.5 (adjustable)
+- Pitch variation: 0.8-1.2
+- Multiple sound effect support
+- Independent volume control
+
+## Integration Requirements
+
+### Dependencies
+- TextMeshPro
+- Unity UI system
+- OpenAI API key storage
+- Audio source component
+
+### Scene Setup
+- Boss object with proper tags
+- UI canvas configuration
+- Audio source assignment
+- API key configuration
