@@ -18,5 +18,5 @@ We use a Discord bot for:
 
 ## SCRUM
 We use Codecks and Miro as our project management method of choice.
-More Information can be found [here].(https://github.com/LeonKDev/Proef_Proeven/wiki/Agile-Planning)
+More Information can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Agile-Planning).
 
