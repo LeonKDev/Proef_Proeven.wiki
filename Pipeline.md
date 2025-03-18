@@ -30,3 +30,5 @@ Git conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wi
 Code conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Code-Conventions).<br>
 Asset naming conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Asset-Naming-Conventions).
 
+## Software
+Agreements we have made on which software to use can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Software).
