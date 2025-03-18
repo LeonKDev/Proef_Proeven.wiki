@@ -14,7 +14,7 @@ We use Discord for our internal communication to discuss any team or project rel
 We use a Discord bot for:
 - Daily reminders to write our stand downs in discord.
 - Creating threads every work day with the according date to write our stand down in.
-- Keeping track of absences.
+- Keeping track of absences using AI.
 
 ![image](https://github.com/user-attachments/assets/dca5bee8-18c3-41bf-bb0a-a46e54bda9f8)
 
