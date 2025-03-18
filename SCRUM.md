@@ -1,4 +1,4 @@
-## SCRUM
+## Agile
 
 We use the Agile framework which means we will be working in sprints of two weeks for this project. After every sprint, we reflect and look back to see if there was anything that could be improved so we can adjust our strategy for the next sprint.
 
