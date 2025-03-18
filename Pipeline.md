@@ -15,3 +15,8 @@ We use a Discord bot for:
 - Daily reminders to write our stand downs in discord.
 - Creating threads every work day with the according date to write our stand down in.
 - Keeping track of absences.
+
+## SCRUM
+We use Codecks and Miro as our project management method of choice.
+More Information can be found [here].(https://github.com/LeonKDev/Proef_Proeven/wiki/Agile-Planning)
+
