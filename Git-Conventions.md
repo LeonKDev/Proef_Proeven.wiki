@@ -3,8 +3,13 @@ Everyone uses github desktop except for Mo (as he is more comfortable using the 
 ## Branches
 When working on a new feature we create a new branch.<br>
 When importing new importing and testing new assets we create a new branch.<br>
-When developers create a new branch it should start with the prefix: **feature/**<br>
-When artists create a new branch it should start with the prefix: **art/**
+
+| Prefix            | Description | 
+| --------------    | ----------- | 
+| feature/ | When developers create a new branch for a new feature. | 
+| art/ | When artists create a new branch for Art.         | 
+| vfx/ | When a branch is created for VFX. |
+
 
 ## Agreements
 Either Miyaki or Mo is in charge of fixing any git related issues.<br>
