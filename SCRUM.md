@@ -1,4 +1,4 @@
-## Codecks
+## SCRUM
 
 We used Codecks for planning the project.
 
