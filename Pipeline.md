@@ -1,13 +1,9 @@
 ## Roles
 
-| Role              | Name        | Description                      | 
-| --------------    | ----------- | -------------------------------- | 
-|Scrum Master       | Miyaki      | Game Engine                      | 
-| Blender           | 4.3         | 3D Models, Animation and Rigging |
-| Photoshop         | 2025        | Textures, Concept art            | 
-| Discord           | N/A         | Communication                    | 
-| Clip Studio       | Newest      | Textures, Concept art            | 
-| Substance Painter | 2024        | Textures                         |
-| Git               | Newest      | Source Control                   | 
-| Github            | N/A         | Project Host                     | 
-| Github Desktop    | Newest      | Source Control Interface         |
+| Role              | Name        | Description                                                                                              | 
+| --------------    | ----------- | -------------------------------------------------------------------------------------------------------- | 
+| Scrum Master      | Miyaki      | Planning, keeping track of Codecks and Miro. Leads stand up and stand down.                              |
+| Product Owner     | Leon        | Communication with the client.                                                                           |
+| Note Taker        | Darren      | Taking notes during meetings, daily SCRUM, sprint planning, sprint reviews and sprint retro's.           | 
+| Dev lead          | Mosawer     | Checking code on conventions and monitor progress of development.                                        | 
+| Art lead          | Sefa        | Checking art on conventions and monitor progress of artists.                                             | 
