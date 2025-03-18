@@ -20,3 +20,8 @@ We use a Discord bot for:
 We use Codecks and Miro as our project management method of choice.
 More Information can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Agile-Planning).
 
+## Conventions
+Git conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Git-Conventions).
+Code conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Code-Conventions).
+Asset naming conventions can be found [here](https://github.com/LeonKDev/Proef_Proeven/wiki/Asset-Naming-Conventions).
+
