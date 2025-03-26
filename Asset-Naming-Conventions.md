@@ -29,14 +29,13 @@ EnemySpawner.cs
 ### Prefabs
 
 - Use **PascalCase**
-- Prefix: `Prefab_` or no prefix
+- Prefix: `PF_` 
 - Group related prefabs with common naming
 
 ```
-Player_Knight
-Enemy_Goblin
-Prop_Chair_Wooden
-UI_HealthBar
+PF_Player_Knight
+PF_Enemy_Goblin
+PF_Prop_Chair_Wooden
 ```
 
 ### Scenes
@@ -54,31 +53,29 @@ Cutscene_Intro
 ### Materials
 
 - Use **PascalCase**
-- Prefix: `Mat_`
+- Prefix: `M_`
 - Include reference to texture/shader when relevant
 
 ```
-Mat_BrickWall
-Mat_PlayerSkin
-Mat_Glass_Transparent
+M_BrickWall
+M_PlayerSkin
+M_Glass_Transparent
 ```
 
 ### Textures
 
 - Use **PascalCase**
-- Prefix with texture type
+- Prefix: `T_`
 - Include resolution information if needed for multiple versions
 
 ```
-Tex_WoodPlanks_Diffuse
-Tex_WoodPlanks_Normal
-Tex_Character_1024_Albedo
-Sprite_Player_Run
+T_WoodPlanks_Diffuse
+T_WoodPlanks_Normal
+T_Character_1024_Albedo
 ```
 
 Common texture type prefixes:
-- `Tex_` - Generic texture
-- `Sprite_` - 2D sprite
+- `T_` - Generic texture
 - `UI_` - User interface element
 
 Common texture suffix types:
@@ -90,16 +87,16 @@ Common texture suffix types:
 - `_Emission` - Emission map
 - `_Height` - Height/displacement map
 
-### 3D Models/Meshes
+### 3D Models/Static Meshes
 
 - Use **PascalCase**
-- Prefix: `Mesh_` or `Model_`
+- Prefix: `SM_`
 - For characters/complex objects, include rig type if applicable
 
 ```
-Model_Chair
-Mesh_Tree_Pine
-Model_Character_Rigged
+SM_Chair
+SM_Tree_Pine
+SM_Character_Rigged
 ```
 
 ### Audio Files
@@ -124,24 +121,34 @@ Common audio prefixes:
 ### Animations
 
 - Use **PascalCase**
-- Prefix: `Anim_`
+- Prefix: `AN_`
 - For characters, include character name or type
 
 ```
-Anim_Player_Run
-Anim_Door_Open
-Anim_Enemy_Death
+AN_Player_Run
+AN_Door_Open
+AN_Enemy_Death
+```
+
+### Animation Controllers
+
+- Use **PascalCase**
+- Prefix: `ANCL_`
+
+```
+ANCL_Player
+ANCL_Enemy
 ```
 
 ### Shaders
 
 - Use **PascalCase**
-- Prefix: `Shader_`
+- Prefix: `Sh_`
 
 ```
-Shader_Toon
-Shader_Water
-Shader_CustomLighting
+Sh_Toon
+Sh_Water
+Sh_CustomLighting
 ```
 
 ### Scriptable Objects
@@ -165,32 +172,4 @@ UI_MainMenu
 UI_HealthBar
 UI_Button_Start
 UI_Icon_Coin
-```
-
-## Folder Structure
-
-Maintain a clear folder structure with these standard top-level directories:
-
-```
-Assets/
-├── Animations/
-├── Audio/
-├── Editor/          (Editor-only scripts)
-├── Materials/
-├── Models/
-├── Prefabs/
-├── Resources/       (Resources loaded at runtime)
-├── Scenes/
-├── Scripts/
-├── Settings/        (Project settings, scriptable objects)
-├── Shaders/
-└── Textures/
-```
-
-## Examples of Complete Asset Paths
-
-```
-Assets/Characters/Player/Animations/Anim_Player_Run.anim
-Assets/Environment/Props/Materials/Mat_Wood_Planks.mat
-Assets/UI/HUD/Textures/UI_Icon_Health.png
 ```
